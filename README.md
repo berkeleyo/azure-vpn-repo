@@ -90,7 +90,7 @@ flowchart LR
 
 ---
 
-## 🔌 Connection flow (Mermaid sequence)
+## 🔌 Connection flow 
 ```mermaid
 sequenceDiagram
     autonumber
