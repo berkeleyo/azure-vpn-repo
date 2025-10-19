@@ -1,0 +1,45 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / Python / Common
+node_modules/
+dist/
+build/
+venv/
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Secrets / Keys (do not commit)
+*.pfx
+*.p12
+*.cer
+*.key
+*.csr
+*.pem
+*.ovpn
+azurevpnconfig.xml
+*.mobileconfig
+secrets.*
+.env
+.env.*
+
+# Terraform / Bicep artifacts (if used later)
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+.terraform/
+
+# Logs
+*.log
+logs/

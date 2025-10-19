@@ -1,0 +1,43 @@
+{
+  "displayName": "P2S VPN \u2013 Require MFA and Compliant Device (REDACTED)",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeGroups": [
+        "<REDACTED_GROUP_OBJECT_ID>"
+      ]
+    },
+    "applications": {
+      "includeServicePrincipals": [
+        "<REDACTED_VPN_APP_SP_OBJECT_ID>"
+      ]
+    },
+    "clientAppTypes": [
+      "browser",
+      "mobileAppsAndDesktopClients"
+    ],
+    "platforms": {
+      "includePlatforms": [
+        "macOS",
+        "iOS",
+        "android"
+      ]
+    },
+    "locations": {
+      "includeLocations": [
+        "<ALL>"
+      ]
+    }
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": [
+      "mfa",
+      "compliantDevice"
+    ]
+  },
+  "sessionControls": {
+    "disableResilienceDefaults": false
+  },
+  "notes": "Template only. Replace object IDs and validate scope before enabling."
+}
