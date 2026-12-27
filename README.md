@@ -1,11 +1,11 @@
-# Azure VPN – Real-World Implementation 📦🔐
+# Azure VPN – Real-World Implementation
 
 ![Redaction Badge](https://img.shields.io/badge/Redaction-Secrets%20Removed%20%E2%9C%85-0a7cff?style=for-the-badge)
 > **Redaction statement:** This repository is scrubbed of secrets, tenant IDs, IP addresses, fully qualified domain names, and organization identifiers. Any placeholders like `<REDACTED>`, `<TENANT_NAME>`, and `<RESOURCE_GROUP>` are intentional. Do **not** commit real secrets or internal identifiers.
 
 ---
 
-## ✨ Project
+## Project
 Document a practical, end‑to‑end **Azure Point‑to‑Site (P2S) VPN** rollout that enables secure client access from laptops and mobiles, backed by enterprise controls (identity, device compliance, certificates), and clean operational runbooks.
 
 **Example pattern (for illustration only):**
@@ -13,7 +13,7 @@ Document a practical, end‑to‑end **Azure Point‑to‑Site (P2S) VPN** rollo
 
 ---
 
-## 📚 What’s inside
+## What’s inside
 - `README.md` — this file: overview, lifecycle, and diagrams
 - `RUNBOOK.md` — step‑by‑step operations and troubleshooting
 - `docs/` — focused, printable reference (Overview, Architecture, Security, Cutover, Rollback)
@@ -21,14 +21,14 @@ Document a practical, end‑to‑end **Azure Point‑to‑Site (P2S) VPN** rollo
 
 ---
 
-## 🧭 Scope & goals
+## Scope & goals
 - Explain how **Azure VPN (P2S)** works and the key building blocks
 - Show **how to configure** it for **macOS** and **mobile (iOS/Android)** clients, without exposing secrets
-- Provide **production‑grade** guidance: secure defaults, change management, cutover/rollback
+- Provide **operational** guidance: secure defaults, change management, cutover/rollback
 
 ---
 
-## 🧠 How Azure VPN (P2S) works — succinctly
+## How Azure VPN (P2S) works — succinctly
 **P2S** gives individual devices a secure, encrypted tunnel into an Azure virtual network. Key pieces:
 
 1. **Virtual Network (VNet)** — private address space for workloads.
@@ -42,8 +42,8 @@ Document a practical, end‑to‑end **Azure Point‑to‑Site (P2S) VPN** rollo
 
 ---
 
-## 💻 macOS configuration (production-ready paths)
-There are two proven approaches:
+## macOS configuration paths
+The guide documents two client configuration approaches:
 
 ### Option A — Azure VPN Client (OpenVPN + Entra ID)
 - Install **Azure VPN Client for macOS** from the App Store.
@@ -60,7 +60,7 @@ There are two proven approaches:
 
 ---
 
-## 📱 Mobile configuration (iOS & Android)
+## Mobile configuration (iOS & Android)
 - **iOS**: Use the **native IKEv2** client (Settings → VPN) with **cert‑based** or RADIUS auth, or use an **OpenVPN** client app with an **OpenVPN profile** exported from the gateway. Manage at scale via MDM/EMM (profile payloads).
 - **Android**: Use **OpenVPN** app with the exported profile, or native IKEv2 depending on your policy/device management stack.
 
@@ -68,7 +68,7 @@ There are two proven approaches:
 
 ---
 
-## 🔁 Delivery lifecycle
+## Delivery lifecycle
 ```mermaid
 flowchart LR
     A[Discover 🔎] --> B[Design 🧩]
@@ -90,7 +90,7 @@ flowchart LR
 
 ---
 
-## 🔌 Connection flow 
+## Connection flow
 ```mermaid
 sequenceDiagram
     autonumber
@@ -111,7 +111,7 @@ sequenceDiagram
 
 ---
 
-## ✅ Secure-by-default checklist
+## Secure-by-default checklist
 - Enforce **OpenVPN + Entra ID** where possible (MFA, CA, device compliance)
 - Use **split tunneling** unless policy mandates force‑tunnel
 - Push **minimal routes**; avoid full VNet if not needed
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ---
 
-## 🧩 Repository map
+## Repository map
 ```
 .
 ├── README.md
@@ -146,7 +146,7 @@ sequenceDiagram
 
 ---
 
-## 🚀 Getting started
+## Getting started
 1. Review `docs/ARCHITECTURE.md` and `docs/SECURITY.md`.
 2. Customize placeholders in `scripts/*.sh` / `*.ps1`.
 3. Provision with `scripts/az-create-p2s.sh` **or** `scripts/ps-create-p2s.ps1`.
@@ -157,5 +157,5 @@ sequenceDiagram
 
 ---
 
-## 📝 License
+## License
 MIT (or choose your org’s standard).
